@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel do Docente — Studium</title>
+    <link rel="icon" type="image/svg+xml" href="img/STUDIUM.svg" />
+ 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+ 
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/painel.css">
+    <link rel="stylesheet" href="/css/professor.css">
+      <link rel="stylesheet" href="/css/navegacao.css" />
+  </head>
+  <body>
+    <header class="nav-studium">
+      <a class="nav-card nav-marca" href="/index.html" aria-label="Studium, início">
+        <img src="/img/Logo Studium Monocromático com Ave.png" alt="Studium" />
+      </a>
+      <nav class="nav-card nav-links" id="menu" aria-label="Navegação principal">
+        <a href="#inicio" aria-current="page">Início</a>
+        <a href="turma.html">Minhas turmas</a>
+      </nav>
+      <div class="nav-acoes">
+        <div class="nav-card nav-conta">
+          <button type="button" class="nav-primario" id="btnsair">Sair</button>
+        </div>
+      </div>
+    </header>
+ 
+    <main id="painel" class="painel-professor">
+
+    <section class="boas-vindas-professor" id="inicio">
+        <div>
+            <h1>Olá, <span id="nomeprof"></span>!</h1>
+            <p>Gerencie suas turmas, publique atividades e acompanhe o progresso dos alunos.</p>
+        </div>
+
+        <img src="/img/passaro-professor.png" alt="Mascote do Studium com capelo de formatura">
+    </section>
+
+    <div class="layout-professor">
+
+        <div class="coluna-professor">
+
+            <section class="resumo resumo-professor">
+
+                <div class="stat">
+                    <div class="stat-icone">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <p>Turmas</p>
+                        <strong id="qtTurmas">0</strong>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-icone">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <div>
+                        <p>Alunos</p>
+                        <strong id="qtAlunos">0</strong>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-icone">
+                        <i class="fa-regular fa-file-lines"></i>
+                    </div>
+                    <div>
+                        <p>Tarefas / Provas</p>
+                        <strong id="qtAtividades">0</strong>
+                    </div>
+                </div>
+
+            </section>
+
+            <a class="atalho-professor" href="#atividades">
+                <span>
+                    <i class="fa-regular fa-clock"></i>
+                    Próximas atividades
+                </span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+            <a class="atalho-professor" href="#turmas">
+                <span>
+                    <i class="fa-regular fa-calendar-days"></i>
+                    Minhas turmas
+                </span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+            <section class="bloco bloco-professor" id="atividades">
+                <h2>Próximas atividades</h2>
+                <div class="listaativ" id="listaAtividades"></div>
+            </section>
+
+            <section class="bloco bloco-professor" id="turmas">
+                <h2>Minhas turmas</h2>
+                <div class="listaturmas" id="listaturmas"></div>
+            </section>
+
+
+        </div>
+
+        <aside class="coluna-publicar">
+
+            <section class="bloco bloco-professor publicar-professor" id="publicar">
+
+                <div class="titulo-publicar">
+                    <span class="icone-publicar">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </span>
+
+                    <h2>Publicar na turma</h2>
+                </div>
+
+                <form class="formpainel" id="formativ">
+
+                    <label class="campo">
+                        <span>Turma</span>
+                        <select id="selturma" required></select>
+                    </label>
+
+                    <label class="campo">
+                        <span>Tipo</span>
+                        <select id="seltipo">
+                            <option value="atividade">Atividade</option>
+                            <option value="prova">Prova</option>
+                        </select>
+                    </label>
+
+                    <label class="campo">
+                        <span>Título (ex: Lista de exercícios 5)</span>
+                        <input
+                            type="text"
+                            id="tituloativ"
+                            placeholder="Digite o título da publicação..."
+                            maxlength="80"
+                            required
+                        >
+                    </label>
+
+                    <label class="campo" id="campodata">
+                        <span>Data de entrega</span>
+                        <input type="date" id="dataativ">
+                    </label>
+
+                    <button type="submit" class="btn btn1">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Publicar
+                    </button>
+
+                </form>
+
+                <p class="aviso" id="msgativ"></p>
+
+            </section>
+
+            
+
+      <section class="bloco bloco-professor criar-turma-professor" id="criar-turma">
+      <h2>Criar nova turma</h2>
+
+    <form class="formpainel" id="formturma">
+
+        <input
+            type="text"
+            id="nometurma"
+            maxlength="100"
+            placeholder="Nome da turma (ex: 2º ano B)"
+            required
+        >
+
+        <input
+            type="text"
+            id="materiaturma"
+            maxlength="100"
+            placeholder="Disciplina (ex: Física)"
+            required
+        >
+
+        <button type="submit" class="btn btn1">
+            Criar turma
+        </button>
+
+    </form>
+
+    <p class="aviso" id="msgturma"></p>
+
+</section>
+
+</aside>
+
+        </aside>
+
+    </div>
+
+</main>
+<script src="/js/professor.js"></script>
+      <script src="/js/logout.js"></script>
+  </body>
+</html>
+ 
+ 

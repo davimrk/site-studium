@@ -1,0 +1,255 @@
+
+.painel-professor {
+    max-width: 1240px;
+    margin: 24px auto 56px;
+    padding: 0 20px;
+    background: #fff;
+}
+
+.boas-vindas-professor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 176px;
+    padding: 40px;
+    background: var(--darkred);
+    color: #fff;
+    border-radius: 18px;
+}
+
+.boas-vindas-professor h1 {
+    font-family: var(--arista);
+    font-size: 3rem;
+}
+
+.boas-vindas-professor p {
+    margin-top: 10px;
+}
+
+.boas-vindas-professor img {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+}
+
+.layout-professor {
+    display: grid;
+    grid-template-columns: 0.9fr 1.4fr;
+    gap: 24px;
+    margin-top: 24px;
+    align-items: start;
+}
+
+.coluna-professor {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.resumo-professor {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+}
+
+.resumo-professor .stat {
+    min-height: 100px;
+    padding: 16px 20px;
+    border: 1px solid #f0e7e2;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px rgba(35, 10, 10, 0.08);
+}
+
+.resumo-professor .stat-icone {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    font-size: 27px;
+}
+
+.resumo-professor .stat p {
+    font-size: 1.05rem;
+}
+
+.resumo-professor .stat strong {
+    font-size: 2rem;
+}
+
+.atalho-professor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    padding: 14px 20px;
+    border: 1px solid #f0e7e2;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(35, 10, 10, 0.07);
+    color: #171313;
+    text-decoration: none;
+}
+
+.atalho-professor span {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: bold;
+}
+
+.atalho-professor span i {
+    font-size: 1.3rem;
+}
+
+.atalho-professor:hover {
+    transform: translateY(-2px);
+}
+
+.bloco-professor {
+    width: 100%;
+    margin: 6px 0 0;
+    border: 1px solid #f0e7e2;
+    box-shadow: 0 5px 18px rgba(35, 10, 10, 0.06);
+}
+
+.bloco-professor h2 {
+    color: #171313;
+    font-family: var(--arista);
+    font-size: 1.25rem;
+}
+
+.coluna-publicar {
+    min-width: 0;
+}
+
+.publicar-professor {
+    padding: 22px 24px 24px;
+}
+
+.titulo-publicar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.titulo-publicar h2 {
+    margin: 0;
+    font-size: 1.45rem;
+}
+
+.icone-publicar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    background: var(--darkred);
+    color: #fff;
+    font-size: 25px;
+}
+
+.publicar-professor .formpainel {
+    gap: 14px;
+}
+
+.publicar-professor .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.publicar-professor .campo span {
+    font-weight: bold;
+}
+
+.publicar-professor .formpainel input,
+.publicar-professor .formpainel select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1.5px solid #dedede;
+    border-radius: 10px;
+    background: #fff;
+    font-family: var(--dmsans);
+    font-size: 0.95rem;
+}
+
+.publicar-professor .btn1 {
+    min-width: 145px;
+    padding: 14px 24px;
+}
+
+.publicar-professor .btn1 i {
+    margin-right: 8px;
+}
+
+.coluna-publicar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.criar-turma-professor {
+    padding: 22px 24px 24px;
+}
+
+.criar-turma-professor h2 {
+    margin-bottom: 18px;
+}
+
+.criar-turma-professor .formpainel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.criar-turma-professor .formpainel input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1.5px solid #dedede;
+    border-radius: 10px;
+}
+
+#listaAtividades:empty::before {
+    content: "Nenhuma atividade publicada nas suas turmas.";
+    color: #777;
+}
+
+#listaturmas:empty::before {
+    content: "Você ainda não criou nenhuma turma.";
+    color: #777;
+}
+
+@media (max-width: 760px) {
+    .layout-professor {
+        grid-template-columns: 1fr;
+    }
+
+    .coluna-publicar {
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .boas-vindas-professor {
+        padding: 22px;
+    }
+
+    .boas-vindas-professor img {
+        width: 76px;
+        height: 90px;
+    }
+
+    .resumo-professor .stat-icone {
+        width: 60px;
+        height: 60px;
+    }
+
+    .publicar-professor {
+        padding: 20px 16px;
+    }
+}
