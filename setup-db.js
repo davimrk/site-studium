@@ -5,7 +5,7 @@ const { Client } = require("pg");
 async function setup() {
     const db = new Client({
         host: process.env.DB_HOST,
-        port: Number(process.env.DB_PORT || 5432),
+        port: Number(process.env.DB_PORT),
         user: process.env.DB_USER,
         password: process.env.DB_PASSWORD,
         database: process.env.DB_NAME,
@@ -92,14 +92,24 @@ async function setup() {
         )`
     ];
 
-    try {
-        await db.connect();
+try {
+    console.log("Host:", process.env.DB_HOST);
+console.log("Porta:", process.env.DB_PORT);
+console.log("Usuário definido:", Boolean(process.env.DB_USER));
+console.log("Banco:", process.env.DB_NAME);
+console.log("Certificado definido:", Boolean(process.env.DB_CA));
+console.log("Tamanho do certificado:", process.env.DB_CA?.length);
 
-        for (const sql of tabelas) {
-            await db.query(sql);
-        }
+    await db.connect();
 
-        console.log("Banco PostgreSQL do Studium pronto!");
+    console.log("2. Conexão estabelecida!");
+
+    for (const sql of tabelas) {
+        await db.query(sql);
+        console.log("Tabela criada/verificada.");
+    }
+
+    console.log("3. Banco PostgreSQL do Studium pronto!");
     } catch (erro) {
         console.error(
             "Não foi possível preparar o banco:",
