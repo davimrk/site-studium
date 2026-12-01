@@ -144,16 +144,18 @@ app.post("/api/cadastro", async (req, res) => {
         });
 
     } catch (erro) {
-        if (erro.code === "ER_DUP_ENTRY") {
-            return res.status(400).json({ mensagem: "Email já cadastrado" });
-        }
-        console.error(erro.code || erro.name);
+    console.error("ERRO COMPLETO NO CADASTRO:", erro);
 
-        res.status(500).json({
-            mensagem: "Erro ao cadastrar usuário"
+    if (erro.code === "23505") {
+        return res.status(400).json({
+            mensagem: "Email já cadastrado"
         });
     }
-});
+
+    res.status(500).json({
+        mensagem: "Erro ao cadastrar usuário"
+    });
+};
 
 function login(administrativo = false) {
     return async (req, res) => {
