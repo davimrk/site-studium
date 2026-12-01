@@ -236,7 +236,7 @@ app.post("/api/turmas/entrar", verificarToken, somenteAluno, async (req, res) =>
             mensagem: "Erro ao entrar na turma."
         });
     }
-})});
+});
 
 app.get("/api/minhas-turmas", verificarToken, somenteAluno, async (req, res) => {
     res.json(await buscarTurmasAluno(req.usuario.id));
