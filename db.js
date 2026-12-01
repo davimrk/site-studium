@@ -9,7 +9,7 @@ const db = new Pool({
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
     ssl: {
-        ca: process.env.DB_CA.replace(/\\n/g, "\n"),
+        ca: process.env.DB_CA,
         rejectUnauthorized: true
     }
 });
