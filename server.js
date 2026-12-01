@@ -144,18 +144,19 @@ app.post("/api/cadastro", async (req, res) => {
         });
 
     } catch (erro) {
-    console.error("ERRO COMPLETO NO CADASTRO:", erro);
+        console.error("ERRO COMPLETO NO CADASTRO:", erro);
 
-    if (erro.code === "23505") {
-        return res.status(400).json({
-            mensagem: "Email já cadastrado"
+        if (erro.code === "23505") {
+            return res.status(400).json({
+                mensagem: "Email já cadastrado"
+            });
+        }
+
+        res.status(500).json({
+            mensagem: "Erro ao cadastrar usuário"
         });
     }
-
-    res.status(500).json({
-        mensagem: "Erro ao cadastrar usuário"
-    });
-};
+});
 
 function login(administrativo = false) {
     return async (req, res) => {
@@ -235,7 +236,7 @@ app.post("/api/turmas/entrar", verificarToken, somenteAluno, async (req, res) =>
             mensagem: "Erro ao entrar na turma."
         });
     }
-});
+})});
 
 app.get("/api/minhas-turmas", verificarToken, somenteAluno, async (req, res) => {
     res.json(await buscarTurmasAluno(req.usuario.id));
