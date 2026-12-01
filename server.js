@@ -66,19 +66,24 @@ async function buscarUsuarioDaSessao(token) {
     return buscarUsuarioId(dados.id);
 }
 
+
 async function verificarToken(req, res, next) {
     const usuario = await buscarUsuarioDaSessao(req.cookies.token);
+
     if (!usuario) {
         if (req.path.startsWith("/api/")) {
             return res.status(401).json({
                 mensagem: "Faça login para continuar."
             });
         }
-    return res.redirect("/")
+
+        return res.redirect("/");
+    }
 
     req.usuario = usuarioPublico(usuario);
-    next();
-}}
+    return next();
+}
+
 
 app.get(["/", "/index.html"], async (req, res) => {
     res.set("Cache-Control", "no-store");
