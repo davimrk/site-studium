@@ -12,8 +12,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/style.css"/>
-    <link rel="stylesheet" href="/css/modal-adm.css">
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/modal-adm.css" />
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -22,25 +22,37 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
-      <link rel="stylesheet" href="/css/navegacao.css" />
+    <link rel="stylesheet" href="/css/navegacao.css" />
   </head>
   <body>
     <header class="nav-studium" id="topo">
-      <a class="nav-card nav-marca" href="/index.html" aria-label="Studium, início">
+      <a
+        class="nav-card nav-marca"
+        href="/index.html"
+        aria-label="Studium, início"
+      >
         <img src="/img/Logo Studium Monocromático com Ave.png" alt="Studium" />
       </a>
-      <nav class="nav-card nav-links" id="menu" aria-label="Navegação principal">
+      <nav
+        class="nav-card nav-links"
+        id="menu"
+        aria-label="Navegação principal"
+      >
         <a href="/index.html">Início</a>
-        <a href="/index.html#ia" >Studium AI</a>
+        <a href="/index.html#ia">Studium AI</a>
         <a href="/index.html#comofunciona">Como funciona</a>
         <a href="/index.html#professor">Para professores</a>
       </nav>
       <div class="nav-acoes">
         <div class="nav-card nav-conta" role="group" aria-label="Conta Studium">
           <button type="button" id="btnentrar">Entrar</button>
-          <button type="button" class="nav-primario" id="btncriar">Criar conta</button>
+          <button type="button" class="nav-primario" id="btncriar">
+            Criar conta
+          </button>
         </div>
-        <button type="button" class="nav-card nav-admin" id="entrarAdmin">Área administrativa</button>
+        <button type="button" class="nav-card nav-admin" id="entrarAdmin">
+          Área administrativa
+        </button>
       </div>
     </header>
     <main>
@@ -60,20 +72,26 @@
       </section>
 
       <section class="ia-section" id="ia">
-        <div class="ia-texto" data-aos="fade-right">
-          <h2 class="titulo-ia">
-            Organize seus estudos
-          </h2>
-          <p class="desc-ia">
-            Três provas na mesma semana? Atividades ENORMES de matemática?
-            Poucas horas livres no dia? Conta pra IA as suas matérias e seus
-            compromissos, e ela sugere um cronograma que cabe na sua semana de
-            verdade, não numa utopia em que você tá livre todo dia.
-          </p>
-          <button class="btn btn1">Cadastrar-se</button>
-        </div>
+        <h2 class="titulo-ia">Organize seus estudos</h2>
+        <div class="ia-conteudo">
+          <div class="ia-imagem" data-aos="fade-right">
+            <img
+              src="/img/Cronograma criado! (1).svg"
+              alt="Exemplo de cronograma de estudos"
+            />
+          </div>
 
-         <img src="/site-studium/img/Cronograma criado!.svg">
+          <div class="ia-texto" data-aos="fade-left">
+            <p class="desc-ia">
+              Três provas na mesma semana? Atividades ENORMES de matemática?
+              Poucas horas livres no dia? Conta pra IA as suas matérias e seus
+              compromissos, e ela sugere um cronograma que cabe na sua semana de
+              verdade, não numa utopia em que você tá livre todo dia.
+            </p>
+
+            <button class="btn btn1">Cadastrar-se</button>
+          </div>
+        </div>
       </section>
 
       <section class="comofunciona" id="comofunciona">
@@ -249,10 +267,7 @@
       <section class="professor" id="professor">
         <div class="professor-container">
           <div class="professor-texto" data-aos="fade-right">
-            <h2 class="titulo-ia">
-              Sua turma organizada, sem depender de grupo de WhatsApp.
-            </h2>
-            <span class="tag-mas">para professores</span>
+            <h2 class="titulo-ia">Professor também é bem vindo aqui!</h2>
 
             <ul class="lista-beneficios">
               <li>
@@ -297,9 +312,11 @@
           <div class="professor-card" data-aos="fade-left" data-aos-delay="150">
             <div class="card-topo">
               <div>
-                <span class="card-label">turma: 3º ano B</span>
                 <h3>Física: Óptica</h3>
-                <span class="badge-ia">28 alunos</span>
+                <div>
+                  <span class="badge-ia">28 alunos</span>
+                  <i class="fa-solid fa-bell" style="padding-left: 15px"></i>
+                </div>
               </div>
             </div>
 
@@ -309,34 +326,91 @@
                   <strong>Lista de exercícios 4</strong>
                   <p>24 de 28 entregaram</p>
                 </div>
-                <span class="dia entregue">OK</span>
+                <div class="barra-fundo">
+                  <div class="barra-preenchimento" style="width: 85%"></div>
+                </div>
+
+                <style>
+                  .barra-fundo {
+                    display: block;
+                    width: 150px !important; /* Comprimento curto garantido */
+                    max-width: 150px !important;
+                    height: 6px !important; /* Barra bem fina */
+                    background-color: #e2ece7;
+                    border-radius: 999px;
+                    overflow: hidden;
+                  }
+
+                  .barra-preenchimento {
+                    height: 100% !important;
+                    background-color: #236b45;
+                    border-radius: 999px;
+                  }
+                </style>
               </li>
               <li>
                 <div>
-                  <strong>Prova: Óptica Geométrica</strong>
-                  <p>Entrega: 28/09 · ainda aberta</p>
+                  <strong>Exercício avaliativo: Entalpia</strong>
+                  <p>Entrega: 28/12 - aplicado.</p>
                 </div>
-                <span class="dia pendente">X</span>
+                <i class="fa-regular fa-circle-check"></i>
               </li>
               <li>
                 <div>
                   <strong>Resumo: Refração da luz</strong>
-                  <p>Material publicado</p>
+                  <p>Material publicado: 14 Alunos marcaram como lido.</p>
                 </div>
-                <span class="dia entregue">OK</span>
+                <div class="barra-fundo">
+                  <div class="barra-preenchimento" style="width: 50%"></div>
+                </div>
+
+                <style>
+                  .barra-fundo {
+                    display: block;
+                    width: 150px !important;
+                    max-width: 150px !important;
+                    height: 6px !important;
+                    background-color: #e2ece7;
+                    border-radius: 999px;
+                    overflow: hidden;
+                  }
+
+                  .barra-preenchimento {
+                    height: 100% !important;
+                    background-color: #236b45;
+                    border-radius: 999px;
+                  }
+                </style>
               </li>
               <li>
                 <div>
-                  <strong>Aviso: Aula de revisão</strong>
-                  <p>Enviado pra toda a turma</p>
+                  <strong>Ranking de alunos</strong>
+                  <p>Mensal</p>
                 </div>
-                <span class="dia entregue">OK</span>
               </li>
             </ul>
+                            <div id="ranking">
+                  <div class="aluno">
+                    <i class="fa-sharp fa-solid fa-award"></i>
+                    <span class="gold">Hugo</span>
+                    <p>6742 XP</p>
+                  </div>
+                  <div class="aluno">
+                    <i class="fa-sharp fa-solid fa-award"></i>
+                    <span class="silver">Mariana</span>
+                    <p>9680 XP</p>
+                  </div>
+                  <div class="aluno">
+                    <i class="fa-sharp fa-solid fa-award"></i>
+                    <span class="bronze">Paulo</span>
+                    <p>4282 XP</p>
+                  </div>
+                </div>
           </div>
-
         </div>
-        <a class="link-professor" id="butaoProf">Conhecer a área do professor</a>
+        <a class="link-professor" id="butaoProf"
+          >Conhecer a área do professor</a
+        >
       </section>
     </main>
 
@@ -368,7 +442,6 @@
               <strong>Professor</strong>
               <span>Gerenciar minhas turmas</span>
             </button>
-
           </div>
 
           <p class="troca">
@@ -434,10 +507,9 @@
       </div>
     </div>
     <div class="modal-admin" id="modalAdmin" hidden>
-    <div class="modal-admin-conteudo">
-
+      <div class="modal-admin-conteudo">
         <button type="button" id="fecharAdmin" class="fechar-admin">
-            &times;
+          &times;
         </button>
 
         <span class="admin-etiqueta">STUDIUM / ADMIN</span>
@@ -445,39 +517,37 @@
         <h2>Área administrativa</h2>
 
         <p class="admin-descricao">
-            Entre com suas credenciais para acessar
-            o painel de administração.
+          Entre com suas credenciais para acessar o painel de administração.
         </p>
 
         <form id="formAdmin">
+          <label for="emailAdmin">Email</label>
+          <input
+            type="email"
+            id="emailAdmin"
+            placeholder="Seu email"
+            autocomplete="username"
+            required
+          />
 
-            <label for="emailAdmin">Email</label>
+          <label for="senhaAdmin">Senha</label>
+
+          <div class="campo-senha-admin">
             <input
-                type="email"
-                id="emailAdmin"
-                placeholder="Seu email"
-                autocomplete="username"
-                required
-            >
-
-            <label for="senhaAdmin">Senha</label>
-
-            <div class="campo-senha-admin">
-                <input
-                    type="password"
-                    id="senhaAdmin"
-                    placeholder="Sua senha"
-                    autocomplete="current-password"
-                    required
-                >
-            </div>
-            <p id="mensagemAdmin" role="status" aria-live="polite"></p>
-            <button type="submit" id="btnLoginAdmin" class="btn-admin">
-                Entrar no painel
-            </button>
+              type="password"
+              id="senhaAdmin"
+              placeholder="Sua senha"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <p id="mensagemAdmin" role="status" aria-live="polite"></p>
+          <button type="submit" id="btnLoginAdmin" class="btn-admin">
+            Entrar no painel
+          </button>
         </form>
+      </div>
     </div>
-</div>
     <script src="/js/login-adm.js"></script>
     <script src="/js/modal.js"></script>
     <script src="/js/animacoes.js"></script>
