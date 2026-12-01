@@ -15,22 +15,7 @@ const db = new Pool({
 });
 console.log("Iniciando teste de conexão...");
 
-db.connect()
-    .then(conexao => {
-        console.log("PostgreSQL conectado!");
 
-        return conexao.query("SELECT NOW()")
-            .then(resultado => {
-                console.log("Horário do servidor:", resultado.rows[0].now);
-            })
-            .finally(() => conexao.release());
-    })
-    .catch(erro => {
-        console.error("Falha na conexão com PostgreSQL:");
-        console.error(erro);
-    });
-
-// CADASTRAR USUÁRIO
 async function cadastrarUsuario(nome, email, senha, perfil) {
     const resultado = await db.query(
         `INSERT INTO usuarios (nome, email, senha, perfil)
